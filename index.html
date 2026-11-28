@@ -230,6 +230,49 @@
       </div>
     </section>
 
+    <!-- Filosofía de trabajo: visible antes de explorar proyectos -->
+    <section class="panel mindset-section" aria-labelledby="mindset-title">
+      <div class="mindset-heading">
+        <div class="mindset-title-wrap">
+          <span class="mindset-mark"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+          <div>
+            <p class="mindset-eyebrow">CÓMO ABORDO CADA RETO</p>
+            <h2 id="mindset-title">Dev Mindset</h2>
+          </div>
+        </div>
+        <p class="mindset-intro">Crecer, construir y volver a intentarlo: una forma práctica de convertir retos en progreso.</p>
+      </div>
+      <figure class="mindset-code">
+        <figcaption class="mindset-codebar">
+          <span class="mindset-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>dev-mindset.py</span>
+          <span class="mindset-code-label">WORKING PRINCIPLES</span>
+        </figcaption>
+        <pre><code class="mindset-lines"><span class="mindset-line"><span class="code-name">mindset</span> = <span class="code-string">"never stop learning"</span></span>
+<span class="mindset-line">i_win = <span class="code-bool">False</span></span>
+<span class="mindset-line mindset-line--blank" aria-hidden="true"></span>
+<span class="mindset-line"><span class="code-keyword">while not</span> i_win:</span>
+<span class="mindset-line mindset-indent-1"><span class="code-keyword">try</span>:</span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">push_yourself</span>() <span class="code-comment"># Sal de tu zona de confort</span></span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">attempt</span>() <span class="code-comment"># Da el primer paso y ejecuta una acción concreta</span></span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">build</span>() <span class="code-comment"># Crea algo tangible: un proyecto o una solución</span></span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">learn</span>() <span class="code-comment"># Extrae ideas y aprende</span></span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">improve</span>() <span class="code-comment"># Ajusta y optimiza tu enfoque</span></span>
+<span class="mindset-line mindset-indent-2">i_win = <span class="code-call">goal_achieved</span>() <span class="code-comment"># Evalúa si alcanzaste la meta</span></span>
+<span class="mindset-line mindset-indent-1"><span class="code-keyword">except</span> <span class="code-type">Exception</span> <span class="code-keyword">as</span> failure:</span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">learn_from</span>(failure) <span class="code-comment"># Analiza qué falló para no repetirlo</span></span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">get_stronger</span>() <span class="code-comment"># Desarrolla resiliencia tras el tropiezo</span></span>
+<span class="mindset-line mindset-indent-1"><span class="code-keyword">finally</span>:</span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">keep_moving_forward</span>() <span class="code-comment"># Mantén el avance, pase lo que pase</span></span>
+<span class="mindset-line mindset-line--blank" aria-hidden="true"></span>
+<span class="mindset-line mindset-indent-1"><span class="code-keyword">if not</span> i_win:</span>
+<span class="mindset-line mindset-indent-2"><span class="code-call">try_again</span>() <span class="code-comment"># Prepara un nuevo intento</span></span>
+<span class="mindset-line mindset-line--blank" aria-hidden="true"></span>
+<span class="mindset-line"><span class="code-call">smile</span>() <span class="code-comment"># Celebra el logro alcanzado</span></span>
+<span class="mindset-line"><span class="code-call">dream_bigger</span>() <span class="code-comment"># Eleva tus metas futuras 🌱💫</span></span></code></pre>
+      </figure>
+    </section>
+
     <!-- Explorar trabajo: búsqueda, filtros y vistas sin recargar -->
     <section class="panel filters no-print" aria-label="Explorar proyectos y experiencia">
       <div class="explore-topline">
@@ -580,6 +623,7 @@
       <button class="command-option" type="button" data-command-view="grid" data-command-target="#proyectos" data-command-terms="cuadricula grid compacta"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><span><strong>Vista de cuadrícula</strong><small>Exploración visual · atajo 2</small></span></button>
       <button class="command-option" type="button" data-command-view="timeline" data-command-target="#proyectos" data-command-terms="trayectoria timeline linea del tiempo"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><strong>Vista de trayectoria</strong><small>Experiencia ordenada por año de inicio · atajo 3</small></span></button>
       <button class="command-option" type="button" data-command-view="list" data-command-target="#proyectos" data-command-terms="lista detalle densa"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span><strong>Vista de lista</strong><small>Lectura detallada · atajo 1</small></span></button>
+      <button class="command-option" type="button" data-command-target="#mindset-title" data-command-terms="mindset mentalidad filosofia principios trabajo"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><span><strong>Ver Dev Mindset</strong><small>Principios con los que abordo cada reto</small></span></button>
       <button class="command-option" type="button" data-command-target="#stack-titulo" data-command-terms="stack herramientas tecnologias"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><span><strong>Ver stack técnico</strong><small>Lenguajes, frameworks y herramientas</small></span></button>
       <button class="command-option" type="button" data-command-target="#contacto-titulo" data-command-terms="contacto correo whatsapp contratar"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-message"/></svg></span><span><strong>Ir a contacto</strong><small>Correo, WhatsApp y redes profesionales</small></span></button>
       <button class="command-option" type="button" data-command-action="print" data-command-terms="imprimir guardar pdf curriculum cv"><span class="command-option-icon"><svg aria-hidden="true"><use href="#i-print"/></svg></span><span><strong>Imprimir / guardar CV</strong><small>Abrir diálogo de impresión del navegador</small></span><kbd>Ctrl/⌘ P</kbd></button>
