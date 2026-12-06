@@ -410,23 +410,40 @@
 
   /* ---------- Giro interactivo del retrato al logo ---------- */
   function initAvatarFlip() {
+    var smallScreen = window.matchMedia("(max-width: 639px)");
+
     document.querySelectorAll("[data-avatar-flip]").forEach(function (button) {
       var portrait = button.querySelector(".avatar-face--portrait");
       var logo = button.querySelector(".avatar-face--logo");
 
       function syncState() {
-        var flipped = button.classList.contains("is-flipped");
-        button.setAttribute("aria-pressed", flipped ? "true" : "false");
-        button.setAttribute("aria-label", flipped ? "Mostrar foto de perfil" : "Mostrar logo CodEugel");
+        var staticMobile = smallScreen.matches;
+        if (staticMobile) button.classList.remove("is-flipped");
+        var flipped = !staticMobile && button.classList.contains("is-flipped");
+
+        button.disabled = staticMobile;
+        if (staticMobile) {
+          button.setAttribute("aria-label", "Retrato de Eugel Brito");
+          button.removeAttribute("aria-pressed");
+        } else {
+          button.setAttribute("aria-pressed", flipped ? "true" : "false");
+          button.setAttribute("aria-label", flipped ? "Mostrar foto de perfil" : "Mostrar logo CodEugel");
+        }
         if (portrait) portrait.setAttribute("aria-hidden", flipped ? "true" : "false");
         if (logo) logo.setAttribute("aria-hidden", flipped ? "false" : "true");
       }
 
       button.addEventListener("click", function () {
+        if (smallScreen.matches) return;
         button.classList.toggle("is-flipped");
         syncState();
       });
       syncState();
+      if (typeof smallScreen.addEventListener === "function") {
+        smallScreen.addEventListener("change", syncState);
+      } else if (typeof smallScreen.addListener === "function") {
+        smallScreen.addListener(syncState);
+      }
     });
   }
 

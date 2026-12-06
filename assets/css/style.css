@@ -314,7 +314,7 @@ main.container { padding-block: 2rem 3rem; }
   .avatar-flip:hover .avatar-face--portrait { opacity: 0; }
   .avatar-flip:hover .avatar-face--logo { opacity: 1; }
 }
-.avatar-mobile-logo { display: none; width: 3.5rem; height: 3.5rem; padding: 0.25rem; border: 1px solid rgba(155, 166, 255, 0.38); border-radius: 50%; background: rgba(17, 24, 39, 0.78); object-fit: contain; }
+.avatar-mobile-logo { display: none; width: 6.375rem; height: 6.375rem; padding: 0.25rem; border: 1px solid rgba(155, 166, 255, 0.38); border-radius: 50%; background: rgba(17, 24, 39, 0.78); object-fit: contain; }
 @media (min-width: 640px) {
   .avatar-flip { width: 7.375rem; height: 7.375rem; }
   .avatar-mobile-logo { display: none; }
@@ -322,6 +322,16 @@ main.container { padding-block: 2rem 3rem; }
 @media (max-width: 639px) {
   .avatar-wrap { align-self: center; flex-direction: row; gap: 0.55rem; }
   .avatar-mobile-logo { display: block; }
+  .avatar-flip:disabled { cursor: default; }
+  .avatar-flip .avatar-flip-inner,
+  .avatar-flip:hover .avatar-flip-inner,
+  .avatar-flip.is-flipped .avatar-flip-inner { transform: none; transition: none; }
+  .avatar-flip .avatar-face--portrait,
+  .avatar-flip:hover .avatar-face--portrait,
+  .avatar-flip.is-flipped .avatar-face--portrait { opacity: 1; transition: none; }
+  .avatar-flip .avatar-face--logo,
+  .avatar-flip:hover .avatar-face--logo,
+  .avatar-flip.is-flipped .avatar-face--logo { opacity: 0; transition: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .avatar-flip-inner, .avatar-face { transition-duration: 0s; transition-delay: 0s; }
