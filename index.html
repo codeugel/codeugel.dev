@@ -34,7 +34,7 @@
 
   <link rel="stylesheet" href="assets/css/style.css">
 
-  <!-- Datos estructurados para buscadores y reclutadores -->
+  <!-- Datos estructurados para buscadores y potenciales clientes -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,6 +99,8 @@
     <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></g></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></g></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8a1 1 0 0 1 1.51-.86l11.2 6.7a1.6 1.6 0 0 1 0 2.72l-11.2 6.7A1 1 0 0 1 7 19.2V4.8Z"/></symbol>
   </svg>
 
   <header class="site-header no-print">
@@ -170,24 +172,47 @@
           </div>
         </div>
 
-        <aside class="hero-proof" aria-label="Resultados destacados de ELCAMBISTA PRO">
-          <div class="hero-proof-heading">
-            <p class="section-kicker">CASO EN PRODUCCIÓN</p>
-            <span class="hero-proof-project">ELCAMBISTA PRO</span>
+        <section class="hero-card-rotator" id="heroCardRotator" data-interval="8000" aria-roledescription="carrusel" aria-label="Resultados y competencias">
+          <div class="hero-card-slides">
+            <div class="hero-card-slide is-active" data-hero-slide="case" aria-hidden="false">
+              <aside class="hero-proof" aria-label="Resultados destacados de ELCAMBISTA PRO">
+                <div class="hero-proof-heading">
+                  <p class="section-kicker">CASO EN PRODUCCIÓN</p>
+                  <span class="hero-proof-project">ELCAMBISTA PRO</span>
+                </div>
+                <div class="hero-proof-result">
+                  <span>15–18 s</span>
+                  <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+                  <strong>4–8 s</strong>
+                </div>
+                <p class="hero-proof-caption">Tiempo de procesamiento OCR por comprobante</p>
+                <div class="hero-proof-divider"></div>
+                <div class="hero-proof-stats">
+                  <div><strong>7</strong><span>bancos integrados</span></div>
+                  <div><strong>~529</strong><span>pruebas automatizadas</span></div>
+                </div>
+                <p class="hero-proof-note">Sistema propio con uso operativo diario.</p>
+              </aside>
+            </div>
+            <div class="hero-card-slide" data-hero-slide="skills" aria-hidden="true" inert>
+              <aside class="radar-card" aria-labelledby="radarTitle">
+                <span class="radar-title" id="radarTitle">Matriz de competencias</span>
+                <svg class="radar-svg" id="radarSvg" viewBox="0 0 260 210" aria-hidden="true" focusable="false"></svg>
+                <p class="radar-fallback">Backend 95 · IA &amp; LLM 92 · DevOps 88 · Frontend 80 · Databases 86 · Seguridad 82</p>
+              </aside>
+            </div>
           </div>
-          <div class="hero-proof-result">
-            <span>15–18 s</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            <strong>4–8 s</strong>
+          <div class="hero-card-controls" role="group" aria-label="Controles de información destacada">
+            <div class="hero-card-indicators" role="group" aria-label="Elegir tarjeta">
+              <button class="hero-card-indicator is-active" type="button" data-hero-slide-to="case" aria-label="Mostrar caso en producción" aria-pressed="true"></button>
+              <button class="hero-card-indicator" type="button" data-hero-slide-to="skills" aria-label="Mostrar matriz de competencias" aria-pressed="false"></button>
+            </div>
+            <button class="hero-card-toggle" id="heroCardToggle" type="button" aria-label="Pausar alternancia automática" aria-pressed="false" title="Pausar alternancia automática">
+              <svg aria-hidden="true"><use href="#i-pause"/></svg>
+              <span class="visually-hidden">Pausar alternancia automática</span>
+            </button>
           </div>
-          <p class="hero-proof-caption">Tiempo de procesamiento OCR por comprobante</p>
-          <div class="hero-proof-divider"></div>
-          <div class="hero-proof-stats">
-            <div><strong>7</strong><span>bancos integrados</span></div>
-            <div><strong>~529</strong><span>pruebas automatizadas</span></div>
-          </div>
-          <p class="hero-proof-note">Sistema propio con uso operativo diario.</p>
-        </aside>
+        </section>
       </div>
 
       <div class="hero-lower">
