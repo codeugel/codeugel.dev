@@ -252,6 +252,7 @@ main.container { padding-block: 2rem 3rem; }
 @media (min-width: 640px) { .hero-profile { flex-direction: row; align-items: center; } }
 
 .avatar-wrap { position: relative; display: flex; width: max-content; flex-shrink: 0; align-items: center; gap: 0.65rem; }
+.avatar-photo-wrap { position: relative; display: block; width: max-content; flex: 0 0 auto; }
 .avatar-flip {
   position: relative;
   display: block;
@@ -263,8 +264,10 @@ main.container { padding-block: 2rem 3rem; }
   border-radius: 50%;
   background: transparent;
   perspective: 900px;
+  -webkit-perspective: 900px;
   -webkit-tap-highlight-color: transparent;
 }
+.avatar-flip:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
 .avatar-flip-inner {
   position: relative;
   display: block;
@@ -272,7 +275,8 @@ main.container { padding-block: 2rem 3rem; }
   height: 100%;
   border-radius: 50%;
   transform-style: preserve-3d;
-  transition: transform 760ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  -webkit-transform-style: preserve-3d;
+  transition: transform 760ms linear;
 }
 .avatar-face {
   position: absolute;
@@ -283,10 +287,12 @@ main.container { padding-block: 2rem 3rem; }
   padding: 3px;
   border-radius: 50%;
   background: linear-gradient(45deg, var(--indigo-strong), #06b6d4, var(--emerald));
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transition: opacity 100ms linear 330ms;
 }
-.avatar-face--logo { transform: rotateY(180deg); }
+.avatar-face--portrait { transform: translateZ(1px); opacity: 1; }
+.avatar-face--logo { transform: rotateY(180deg) translateZ(1px); opacity: 0; }
 .avatar-face img {
   position: relative;
   z-index: 1;
@@ -301,8 +307,12 @@ main.container { padding-block: 2rem 3rem; }
 .avatar-face--logo img { padding: 0.45rem; object-fit: contain; }
 .avatar-initials { position: absolute; z-index: 0; color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .avatar-flip.is-flipped .avatar-flip-inner { transform: rotateY(180deg); }
+.avatar-flip.is-flipped .avatar-face--portrait { opacity: 0; }
+.avatar-flip.is-flipped .avatar-face--logo { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .avatar-flip:hover .avatar-flip-inner { transform: rotateY(180deg); }
+  .avatar-flip:hover .avatar-face--portrait { opacity: 0; }
+  .avatar-flip:hover .avatar-face--logo { opacity: 1; }
 }
 .avatar-mobile-logo { display: none; width: 3.5rem; height: 3.5rem; padding: 0.25rem; border: 1px solid rgba(155, 166, 255, 0.38); border-radius: 50%; background: rgba(17, 24, 39, 0.78); object-fit: contain; }
 @media (min-width: 640px) {
@@ -310,8 +320,11 @@ main.container { padding-block: 2rem 3rem; }
   .avatar-mobile-logo { display: none; }
 }
 @media (max-width: 639px) {
-  .avatar-wrap { align-self: flex-end; flex-direction: row-reverse; gap: 0.55rem; }
+  .avatar-wrap { align-self: center; flex-direction: row; gap: 0.55rem; }
   .avatar-mobile-logo { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-flip-inner, .avatar-face { transition-duration: 0s; transition-delay: 0s; }
 }
 .availability-dot {
   position: absolute;
