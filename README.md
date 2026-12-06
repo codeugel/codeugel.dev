@@ -12,7 +12,7 @@ assets/css/style.css           Estilos propios (sin Tailwind CDN ni frameworks)
 assets/img/codeugel-mark.png   Isotipo transparente para navegación y favicon
 assets/img/codeugel-logo.png   Logo transparente completo para Open Graph
 assets/img/tech-logos/*.svg    Recursos SVG locales disponibles (no se cargan en la portada)
-assets/js/app.js               Búsqueda/filtros/vistas, paleta de comandos y utilidades (defer)
+assets/js/app.js               Carrusel de resultados/competencias, filtros, paleta y utilidades (defer)
 _headers                       Cabeceras de seguridad (Cloudflare Pages)
 robots.txt / sitemap.xml       Indexación
 .well-known/security.txt       Canal de reporte de vulnerabilidades
@@ -54,6 +54,7 @@ eugelcv.html                   Redirección legacy → index.html
   catálogo de servicios y proceso de entrega claro.
 - Casos con indicadores visibles basados en proyectos descritos: tiempos OCR, bancos integrados,
   controles de acceso y pruebas automatizadas; sin testimonios ni métricas inventadas.
+- El panel destacado alterna cada 8 segundos entre el caso en producción y la matriz de competencias; incluye selección manual, pausa y respeta `prefers-reduced-motion`.
 - Explorador de proyectos con búsqueda/filtros inmediatos y vistas de lista,
   cuadrícula y trayectoria; `Ctrl/⌘ K` abre la paleta de comandos, `/` busca
   y `1–3` alterna vistas. Los detalles técnicos se revelan bajo demanda.

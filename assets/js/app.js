@@ -2,12 +2,179 @@
    codeugel.dev — Lógica de interfaz (sin dependencias externas)
    - Filtros de proyectos/experiencia con aria-pressed
    - Copiar correo con Clipboard API + respaldo
+   - Alternancia accesible entre caso destacado y matriz de competencias
    - Año dinámico del pie
    ============================================================ */
 (function () {
   "use strict";
 
   var WA_NUMBER = "584148013225";
+
+  /* ---------- Matriz de competencias en SVG ---------- */
+  function buildRadar() {
+    var svg = document.getElementById("radarSvg");
+    if (!svg) return;
+
+    var data = [
+      { label: "Backend", value: 95 },
+      { label: "IA & LLM", value: 92 },
+      { label: "DevOps", value: 88 },
+      { label: "Frontend", value: 80 },
+      { label: "Databases", value: 86 },
+      { label: "Seguridad", value: 82 }
+    ];
+    var NS = "http://www.w3.org/2000/svg";
+    var cx = 130, cy = 105, maxR = 66;
+
+    function point(index, value) {
+      var angle = (Math.PI * 2 * index) / data.length - Math.PI / 2;
+      var radius = (value / 100) * maxR;
+      return { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) };
+    }
+    function polygon(points) {
+      return points.map(function (item) { return item.x.toFixed(1) + "," + item.y.toFixed(1); }).join(" ");
+    }
+    function element(name, attributes) {
+      var node = document.createElementNS(NS, name);
+      Object.keys(attributes).forEach(function (key) { node.setAttribute(key, attributes[key]); });
+      return node;
+    }
+
+    [20, 40, 60, 80, 100].forEach(function (ring) {
+      svg.appendChild(element("polygon", {
+        points: polygon(data.map(function (_, index) { return point(index, ring); })),
+        fill: "none", stroke: "#1f293d", "stroke-width": "1"
+      }));
+    });
+    data.forEach(function (_, index) {
+      var endpoint = point(index, 100);
+      svg.appendChild(element("line", {
+        x1: cx, y1: cy, x2: endpoint.x.toFixed(1), y2: endpoint.y.toFixed(1),
+        stroke: "#1f293d", "stroke-width": "1"
+      }));
+    });
+
+    var series = data.map(function (item, index) { return point(index, item.value); });
+    svg.appendChild(element("polygon", {
+      points: polygon(series), fill: "rgba(99,102,241,0.25)", stroke: "#818cf8",
+      "stroke-width": "2", "stroke-linejoin": "round"
+    }));
+    series.forEach(function (item) {
+      svg.appendChild(element("circle", {
+        cx: item.x.toFixed(1), cy: item.y.toFixed(1), r: "3.5",
+        fill: "#818cf8", stroke: "#090d16", "stroke-width": "1.5"
+      }));
+    });
+    data.forEach(function (item, index) {
+      var position = point(index, 126);
+      var anchor = position.x < cx - 10 ? "end" : (position.x > cx + 10 ? "start" : "middle");
+      var text = element("text", {
+        x: position.x.toFixed(1), y: position.y.toFixed(1),
+        "text-anchor": anchor, "dominant-baseline": "middle", fill: "#94a3b8",
+        "font-size": "10", "font-family": "SFMono-Regular, Consolas, monospace"
+      });
+      text.textContent = item.label;
+      svg.appendChild(text);
+    });
+  }
+
+  /* ---------- Alternancia accesible entre caso y matriz ---------- */
+  function initHeroCardRotator() {
+    var rotator = document.getElementById("heroCardRotator");
+    if (!rotator) return;
+
+    var slides = Array.prototype.slice.call(rotator.querySelectorAll("[data-hero-slide]"));
+    var indicators = Array.prototype.slice.call(rotator.querySelectorAll("[data-hero-slide-to]"));
+    var toggle = document.getElementById("heroCardToggle");
+    if (slides.length < 2 || !indicators.length || !toggle) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var activeSlide = slides[0].getAttribute("data-hero-slide");
+    var pausedByUser = false;
+    var focused = false;
+    var inView = true;
+    var timer = null;
+    var interval = Number(rotator.getAttribute("data-interval")) || 8000;
+    if (interval < 5000) interval = 5000;
+
+    function clearTimer() {
+      if (timer) window.clearTimeout(timer);
+      timer = null;
+    }
+
+    function canRotate() {
+      return !reducedMotion && !pausedByUser && !focused && inView && !document.hidden;
+    }
+
+    function showSlide(name) {
+      activeSlide = name;
+      slides.forEach(function (slide) {
+        var active = slide.getAttribute("data-hero-slide") === name;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+        if (active) slide.removeAttribute("inert");
+        else slide.setAttribute("inert", "");
+      });
+      indicators.forEach(function (button) {
+        var active = button.getAttribute("data-hero-slide-to") === name;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    function updateToggle() {
+      var label = pausedByUser ? "Reanudar alternancia automática" : "Pausar alternancia automática";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+      toggle.setAttribute("aria-pressed", pausedByUser ? "true" : "false");
+      var icon = toggle.querySelector("use");
+      if (icon) icon.setAttribute("href", pausedByUser ? "#i-play" : "#i-pause");
+      var screenReaderLabel = toggle.querySelector(".visually-hidden");
+      if (screenReaderLabel) screenReaderLabel.textContent = label;
+    }
+
+    function scheduleNext() {
+      clearTimer();
+      if (!canRotate()) return;
+      timer = window.setTimeout(function () {
+        showSlide(activeSlide === "case" ? "skills" : "case");
+        scheduleNext();
+      }, interval);
+    }
+
+    indicators.forEach(function (button) {
+      button.addEventListener("click", function () {
+        showSlide(button.getAttribute("data-hero-slide-to"));
+        scheduleNext();
+      });
+    });
+    toggle.addEventListener("click", function () {
+      pausedByUser = !pausedByUser;
+      updateToggle();
+      scheduleNext();
+    });
+    rotator.addEventListener("focusin", function () { focused = true; scheduleNext(); });
+    rotator.addEventListener("focusout", function (event) {
+      if (!rotator.contains(event.relatedTarget)) {
+        focused = false;
+        scheduleNext();
+      }
+    });
+    document.addEventListener("visibilitychange", scheduleNext);
+
+    if (window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        scheduleNext();
+      }, { threshold: 0.15 });
+      observer.observe(rotator);
+    }
+
+    showSlide(activeSlide);
+    if (reducedMotion) toggle.hidden = true;
+    updateToggle();
+    scheduleNext();
+  }
 
   /* ---------- Búsqueda, filtros y vistas ---------- */
   function normalize(value) {
@@ -266,6 +433,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    buildRadar();
+    initHeroCardRotator();
     var explorer = initFilters();
     initCommandPalette(explorer);
     initScrollReveal();
