@@ -1292,6 +1292,7 @@ html { scroll-padding-top: 6rem; }
   .technology-item:hover { transform: translateY(-1px); border-color: rgba(155, 166, 255, 0.22); color: var(--text-strong); background: rgba(255, 255, 255, 0.035); }
   .technology-item:hover .technology-icon { filter: grayscale(0); opacity: 1; transform: scale(1.08); }
   .technology-item:hover .technology-icon--generic { color: var(--cyan); }
+  .technology-item:hover .technology-icon--rust { color: #dea584; }
 }
 @media (max-width: 760px) {
   .technology-group { grid-template-columns: minmax(0, 1fr); gap: 0.28rem; }
