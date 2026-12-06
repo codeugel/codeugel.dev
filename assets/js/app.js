@@ -408,6 +408,28 @@
     });
   }
 
+  /* ---------- Giro interactivo del retrato al logo ---------- */
+  function initAvatarFlip() {
+    document.querySelectorAll("[data-avatar-flip]").forEach(function (button) {
+      var portrait = button.querySelector(".avatar-face--portrait");
+      var logo = button.querySelector(".avatar-face--logo");
+
+      function syncState() {
+        var flipped = button.classList.contains("is-flipped");
+        button.setAttribute("aria-pressed", flipped ? "true" : "false");
+        button.setAttribute("aria-label", flipped ? "Mostrar foto de perfil" : "Mostrar logo CodEugel");
+        if (portrait) portrait.setAttribute("aria-hidden", flipped ? "true" : "false");
+        if (logo) logo.setAttribute("aria-hidden", flipped ? "false" : "true");
+      }
+
+      button.addEventListener("click", function () {
+        button.classList.toggle("is-flipped");
+        syncState();
+      });
+      syncState();
+    });
+  }
+
   /* ---------- Avatar con respaldo tipográfico ---------- */
   function initAvatarFallback() {
     document.querySelectorAll("img[data-avatar]").forEach(function (img) {
@@ -439,6 +461,7 @@
     initCommandPalette(explorer);
     initScrollReveal();
     initCopy();
+    initAvatarFlip();
     initAvatarFallback();
     initYear();
     initWhatsApp();

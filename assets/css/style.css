@@ -251,25 +251,68 @@ main.container { padding-block: 2rem 3rem; }
 .hero-profile > .avatar-wrap, .hero-profile > .hero-copy { position: relative; z-index: 1; }
 @media (min-width: 640px) { .hero-profile { flex-direction: row; align-items: center; } }
 
-.avatar-wrap { position: relative; flex-shrink: 0; }
-.avatar-ring {
+.avatar-wrap { position: relative; display: flex; width: max-content; flex-shrink: 0; align-items: center; gap: 0.65rem; }
+.avatar-flip {
   position: relative;
+  display: block;
+  width: 6.375rem;
+  height: 6.375rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.avatar-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.avatar-face {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  border-radius: 9999px;
+  overflow: hidden;
   padding: 3px;
+  border-radius: 50%;
   background: linear-gradient(45deg, var(--indigo-strong), #06b6d4, var(--emerald));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.avatar-initials { position: absolute; font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-.avatar-ring img {
+.avatar-face--logo { transform: rotateY(180deg); }
+.avatar-face img {
   position: relative;
-  width: 6rem; height: 6rem;
-  border-radius: 9999px;
-  object-fit: cover;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 2px solid var(--bg);
+  border-radius: 50%;
   background: var(--bg-soft);
+  object-fit: cover;
 }
-@media (min-width: 640px) { .avatar-ring img { width: 7rem; height: 7rem; } }
+.avatar-face--logo img { padding: 0.45rem; object-fit: contain; }
+.avatar-initials { position: absolute; z-index: 0; color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.avatar-flip.is-flipped .avatar-flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .avatar-flip:hover .avatar-flip-inner { transform: rotateY(180deg); }
+}
+.avatar-mobile-logo { display: none; width: 3.5rem; height: 3.5rem; padding: 0.25rem; border: 1px solid rgba(155, 166, 255, 0.38); border-radius: 50%; background: rgba(17, 24, 39, 0.78); object-fit: contain; }
+@media (min-width: 640px) {
+  .avatar-flip { width: 7.375rem; height: 7.375rem; }
+  .avatar-mobile-logo { display: none; }
+}
+@media (max-width: 639px) {
+  .avatar-wrap { align-self: flex-end; flex-direction: row-reverse; gap: 0.55rem; }
+  .avatar-mobile-logo { display: block; }
+}
 .availability-dot {
   position: absolute;
   bottom: 4px; right: 4px;
