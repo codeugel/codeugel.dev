@@ -1258,6 +1258,45 @@ html { scroll-padding-top: 6rem; }
   letter-spacing: -0.04em;
 }
 .section-intro { max-width: 40ch; margin: 0; color: #9ba8bd; font-size: 0.78rem; line-height: 1.65; }
+.technology-section { margin-top: 1.25rem; }
+.technology-heading { margin-bottom: 0.9rem; }
+.technology-groups { display: flex; flex-direction: column; gap: 0.15rem; }
+.technology-group {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(117, 133, 164, 0.12);
+}
+.technology-group:first-child { padding-top: 0; border-top: 0; }
+.technology-group h3 { margin: 0.36rem 0 0; color: #8996aa; font: 600 0.58rem/1.35 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.technology-list { display: flex; min-width: 0; flex-wrap: wrap; gap: 0.18rem 0.28rem; margin: 0; padding: 0; list-style: none; }
+.technology-item {
+  display: inline-flex;
+  min-height: 1.8rem;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.2rem 0.38rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #9ba8bd;
+  font-size: 0.63rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.technology-icon { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; color: #9ba8bd; filter: grayscale(1); opacity: 0.58; transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease, color 180ms ease; }
+.technology-icon--generic { color: #9ba6ff; filter: none; opacity: 0.62; }
+@media (hover: hover) and (pointer: fine) {
+  .technology-item:hover { transform: translateY(-1px); border-color: rgba(155, 166, 255, 0.22); color: var(--text-strong); background: rgba(255, 255, 255, 0.035); }
+  .technology-item:hover .technology-icon { filter: grayscale(0); opacity: 1; transform: scale(1.08); }
+  .technology-item:hover .technology-icon--generic { color: var(--cyan); }
+}
+@media (max-width: 760px) {
+  .technology-group { grid-template-columns: minmax(0, 1fr); gap: 0.28rem; }
+  .technology-group h3 { margin: 0; }
+}
 .services-section, .methodology-section { margin-top: 1.25rem; }
 .services-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
 .service-card {
