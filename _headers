@@ -16,3 +16,6 @@
 
 /assets/img/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/video/*
+  Cache-Control: public, max-age=2592000

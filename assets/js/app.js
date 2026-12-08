@@ -78,7 +78,7 @@
     });
   }
 
-  /* ---------- Alternancia accesible entre caso y matriz ---------- */
+  /* ---------- Alternancia accesible entre caso, video y matriz ---------- */
   function initHeroCardRotator() {
     var rotator = document.getElementById("heroCardRotator");
     if (!rotator) return;
@@ -87,6 +87,14 @@
     var indicators = Array.prototype.slice.call(rotator.querySelectorAll("[data-hero-slide-to]"));
     var toggle = document.getElementById("heroCardToggle");
     if (slides.length < 2 || !indicators.length || !toggle) return;
+
+    var slideNames = slides.map(function (slide) {
+      return slide.getAttribute("data-hero-slide");
+    });
+    var video = rotator.querySelector("video");
+    var videoSlide = video ? video.closest("[data-hero-slide]") : null;
+    var videoSlideName = videoSlide ? videoSlide.getAttribute("data-hero-slide") : null;
+    var videoPausedByUser = false;
 
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var activeSlide = slides[0].getAttribute("data-hero-slide");
@@ -106,6 +114,31 @@
       return !reducedMotion && !pausedByUser && !focused && inView && !document.hidden;
     }
 
+    function ensureVideoSource() {
+      if (!video) return;
+      var src = video.getAttribute("data-src");
+      if (!src || video.getAttribute("src")) return;
+      video.setAttribute("src", src);
+      if (video.preload === "none") video.preload = "metadata";
+      video.load();
+    }
+
+    function playVideo() {
+      if (!video) return;
+      ensureVideoSource();
+      var promise = video.play();
+      if (promise && typeof promise.catch === "function") promise.catch(function () {});
+    }
+
+    function syncVideo(name) {
+      if (!video) return;
+      if (videoSlideName === name) {
+        if (!reducedMotion && !videoPausedByUser) playVideo();
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }
+
     function showSlide(name) {
       activeSlide = name;
       slides.forEach(function (slide) {
@@ -120,6 +153,7 @@
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      syncVideo(name);
     }
 
     function updateToggle() {
@@ -137,7 +171,8 @@
       clearTimer();
       if (!canRotate()) return;
       timer = window.setTimeout(function () {
-        showSlide(activeSlide === "case" ? "skills" : "case");
+        var index = slideNames.indexOf(activeSlide);
+        showSlide(slideNames[(index + 1) % slideNames.length]);
         scheduleNext();
       }, interval);
     }
@@ -165,9 +200,53 @@
     if (window.IntersectionObserver) {
       var observer = new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
+        if (inView) ensureVideoSource();
         scheduleNext();
       }, { threshold: 0.15 });
       observer.observe(rotator);
+    }
+
+    if (video) {
+      var updateVideoState = function () {
+        var paused = video.paused;
+        video.classList.toggle("is-paused", paused);
+        video.setAttribute("aria-pressed", paused ? "false" : "true");
+        video.setAttribute("aria-label", paused
+          ? "Reproducir video de demostración del trabajo de CodEugel"
+          : "Pausar video de demostración del trabajo de CodEugel");
+      };
+      var toggleVideo = function () {
+        if (video.paused) {
+          videoPausedByUser = false;
+          playVideo();
+        } else {
+          videoPausedByUser = true;
+          video.pause();
+        }
+        updateVideoState();
+      };
+      video.classList.add("is-paused");
+      video.addEventListener("click", toggleVideo);
+      video.addEventListener("keydown", function (event) {
+        if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
+          event.preventDefault();
+          toggleVideo();
+        }
+      });
+      video.addEventListener("play", updateVideoState);
+      video.addEventListener("pause", updateVideoState);
+      video.addEventListener("playing", updateVideoState);
+      if (reducedMotion) {
+        video.preload = "auto";
+        ensureVideoSource();
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (!video.paused) video.pause();
+        } else {
+          syncVideo(activeSlide);
+        }
+      });
     }
 
     showSlide(activeSlide);

@@ -1240,6 +1240,32 @@ html { scroll-padding-top: 6rem; }
 .hero-proof-flow-label { color: #9ba8bd; font-size: 0.58rem; line-height: 1.25; overflow-wrap: anywhere; }
 .hero-proof-mini-note { margin: 0; color: #7f8da3; font-size: 0.58rem; line-height: 1.45; }
 .hero-proof-note { margin: 0; padding-top: 0.7rem; color: #7f8da3; font-size: 0.62rem; }
+/* ---------- Tarjeta de video (tercer slide del hero) ---------- */
+.hero-proof--video { justify-content: center; gap: 0.1rem; }
+.hero-video-frame {
+  position: relative;
+  width: 100%;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(155, 166, 255, 0.22);
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, rgba(93, 227, 209, 0.12), rgba(6, 10, 18, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #060a12;
+  cursor: pointer;
+  transition: filter 180ms ease;
+}
+.hero-video:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.hero-video.is-paused { filter: brightness(0.62) saturate(0.92); }
+.hero-proof--video .hero-proof-caption { margin-top: 0.85rem; }
+.hero-proof-note--video { padding-top: 0.35rem; }
 .section-kicker { margin: 0 0 0.45rem; color: var(--cyan); font: 700 0.62rem/1.4 var(--font-mono); letter-spacing: 0.13em; }
 .section-heading {
   display: flex;
@@ -1418,7 +1444,7 @@ html { scroll-padding-top: 6rem; }
 
 /* ---------- Impresión ---------- */
 @media print {
-  .no-print { display: none !important; }
+  .no-print, .hero-card-slide[data-hero-slide="video"] { display: none !important; }
   body { background: #fff !important; color: #0f172a !important; }
   .panel, .hero-proof, .radar-card, .contact-card, .service-card, .methodology-note {
     background: #fff !important;
