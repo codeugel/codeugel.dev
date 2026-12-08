@@ -10,7 +10,8 @@ index.html                     Página principal (semántica, SEO, JSON-LD)
 404.html                       Página de error con la misma identidad visual
 assets/css/style.css           Estilos propios (sin Tailwind CDN ni frameworks)
 assets/img/codeugel-mark.png   Isotipo transparente para navegación y favicon
-assets/img/codeugel-logo.png   Logo transparente completo para Open Graph
+assets/img/codeugel-logo.png   Logo transparente completo (fuente de marca)
+assets/img/og-codeugel.jpg     Tarjeta Open Graph/Twitter 1200×630 para enlaces compartidos
 assets/img/tech-logos/*.svg    Recursos SVG locales disponibles (no se cargan en la portada)
 assets/js/app.js               Carrusel de resultados/competencias, filtros, paleta y utilidades (defer)
 _headers                       Cabeceras de seguridad (Cloudflare Pages)
