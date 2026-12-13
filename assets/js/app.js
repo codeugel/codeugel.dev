@@ -535,6 +535,58 @@
     });
   }
 
+  /* ---------- Reproductores de video de casos de estudio ---------- */
+  function initCaseVideos() {
+    var dialog = document.getElementById("caseVideoDialog");
+    if (!dialog) return;
+
+    var title = document.getElementById("caseVideoTitle");
+    var player = dialog.querySelector("video");
+    var source = player && player.querySelector("source");
+    var closeButton = dialog.querySelector("[data-video-close]");
+    if (!player || !source || !title) return;
+
+    document.querySelectorAll(".case-details-row").forEach(function (row) {
+      var details = row.querySelector("details");
+      if (!details) return;
+      function syncExpandedState() { row.classList.toggle("is-open", details.open); }
+      details.addEventListener("toggle", syncExpandedState);
+      syncExpandedState();
+    });
+
+    function stopAndReset() {
+      player.pause();
+      source.removeAttribute("src");
+      player.load();
+    }
+
+    document.querySelectorAll("[data-video-src][data-video-title]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var videoSrc = button.getAttribute("data-video-src");
+        if (!videoSrc) return;
+        title.textContent = button.getAttribute("data-video-title") || "Video del caso";
+        source.setAttribute("src", videoSrc);
+        player.load();
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        var playRequest = player.play();
+        if (playRequest && typeof playRequest.catch === "function") {
+          playRequest.catch(function () { /* El visitante puede iniciar el video con los controles. */ });
+        }
+      });
+    });
+
+    if (closeButton) closeButton.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("close", stopAndReset);
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) {
+        var bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          dialog.close();
+        }
+      }
+    });
+  }
+
   /* ---------- Año dinámico ---------- */
   function initYear() {
     var el = document.getElementById("year");
@@ -558,6 +610,7 @@
     initScrollReveal();
     initCopy();
     initAvatarFlip();
+    initCaseVideos();
     initAvatarFallback();
     initYear();
     initWhatsApp();
