@@ -590,6 +590,7 @@
               <li><strong>270+</strong><span>pruebas automatizadas</span></li>
               <li><strong>Auditoría</strong><span>trazabilidad de acciones</span></li>
             </ul>
+            <div class="case-details-row">
             <details class="project-details">
               <summary>Explorar arquitectura y resultados</summary>
               <ul class="highlights">
@@ -619,8 +620,21 @@
                 <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Pedir demo por WhatsApp</span>
               </a>
             </div>
+            <figure class="case-video-inline">
+              <figcaption>Video del caso · Alcaldía Digital</figcaption>
+              <video controls preload="none" playsinline aria-label="Video del caso Alcaldía Digital">
+                <source src="assets/video/alcaldia_digital.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+              </video>
+            </figure>
 
             </details>
+
+              <button class="case-video-trigger case-video-trigger--cyan" type="button" data-video-src="assets/video/alcaldia_digital.mp4" data-video-title="Alcaldía Digital — Gestión integral de trámites municipales" aria-label="Reproducir video de Alcaldía Digital">
+                <span class="case-video-trigger__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="case-video-trigger__copy"><strong>Ver video</strong><small>Alcaldía Digital</small></span>
+              </button>
+          </div>
           </article>
 
           <!-- ELCAMBISTA PRO -->
@@ -640,6 +654,7 @@
               <li><strong>7</strong><span>bancos venezolanos integrados</span></li>
               <li><strong>~529</strong><span>pruebas automatizadas</span></li>
             </ul>
+            <div class="case-details-row">
             <details class="project-details">
               <summary>Explorar arquitectura y resultados</summary>
               <ul class="highlights">
@@ -668,8 +683,21 @@
                 <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Pedir demo por WhatsApp</span>
               </a>
             </div>
+            <figure class="case-video-inline">
+              <figcaption>Video del caso · ELCAMBISTA PRO</figcaption>
+              <video controls preload="none" playsinline aria-label="Video del caso ELCAMBISTA PRO">
+                <source src="assets/video/ocr_bot_automa.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+              </video>
+            </figure>
 
             </details>
+
+              <button class="case-video-trigger case-video-trigger--emerald" type="button" data-video-src="assets/video/ocr_bot_automa.mp4" data-video-title="ELCAMBISTA PRO — Sistema automatizado para casas de cambio" aria-label="Reproducir video de ELCAMBISTA PRO">
+                <span class="case-video-trigger__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="case-video-trigger__copy"><strong>Ver video</strong><small>ELCAMBISTA PRO</small></span>
+              </button>
+          </div>
           </article>
 
           <!-- Rol 1 -->
@@ -870,6 +898,17 @@
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Texto copiado al portapapeles</div>
+
+  <dialog class="case-video-dialog" id="caseVideoDialog" aria-labelledby="caseVideoTitle">
+    <div class="case-video-dialog__head">
+      <h2 id="caseVideoTitle">Video del caso</h2>
+      <button class="case-video-dialog__close" type="button" data-video-close aria-label="Cerrar video">×</button>
+    </div>
+    <video class="case-video-dialog__player" controls playsinline preload="none">
+      <source type="video/mp4">
+      Tu navegador no puede reproducir este video.
+    </video>
+  </dialog>
 
   <dialog class="command-palette" id="commandPalette" aria-labelledby="commandTitle">
     <div class="command-heading">
