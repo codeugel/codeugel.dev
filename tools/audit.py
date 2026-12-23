@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HTML_FILES = ["index.html", "404.html"]
+HTML_FILES = ["index.html", "404.html", "servicios/index.html", "casos/alcaldia-digital/index.html", "casos/elcambista-pro/index.html"]
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -96,7 +96,9 @@ def audit_html(name: str) -> str:
     for m in re.findall(r'(?:src|href)="((?!https?:|data:|#|mailto:|tel:)[^"]+)"', html):
         if m in ("/", "./"):
             continue
-        if not (ROOT / m).exists():
+        local = m.split("?")[0].split("#")[0]
+        base = ROOT if local.startswith("/") else (ROOT / name).parent
+        if not (base / local.lstrip("/")).exists():
             fail(f"{name}: recurso local inexistente: {m}")
 
     return html

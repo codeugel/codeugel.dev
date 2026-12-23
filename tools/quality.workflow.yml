@@ -27,7 +27,7 @@ jobs:
           node-version: "20"
 
       - name: Validar HTML
-        run: npx --yes html-validate@9 index.html 404.html
+        run: npx --yes html-validate@9 index.html 404.html servicios/index.html casos/*/index.html
 
       - name: Auditoría de seguridad estática
         run: python3 tools/audit.py

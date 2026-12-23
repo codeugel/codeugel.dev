@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de gestión de trámites municipales | Caso de estudio</title>
+  <meta name="description" content="Caso de estudio: plataforma para digitalizar trámites municipales con expediente único, 6 roles, auditoría trazable y más de 270 pruebas automatizadas.">
+  <meta name="author" content="Eugel Brito">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090d16">
+  <link rel="canonical" href="https://codeugel.dev/casos/alcaldia-digital/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sistema de gestión de trámites municipales | Caso de estudio">
+  <meta property="og:description" content="Caso de estudio: plataforma para digitalizar trámites municipales con expediente único, 6 roles, auditoría trazable y más de 270 pruebas automatizadas.">
+  <meta property="og:url" content="https://codeugel.dev/casos/alcaldia-digital/">
+  <meta property="og:site_name" content="codeugel.dev">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:image" content="https://codeugel.dev/assets/img/poster-alcaldia_digital.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/img/codeugel-mark-224.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261223">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://codeugel.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Alcaldía Digital",
+     "item": "https://codeugel.dev/casos/alcaldia-digital/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://codeugel.dev/#eugel",
+   "name": "Eugel Brito",
+   "url": "https://codeugel.dev/"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Alcaldía Digital — Gestión integral de trámites municipales",
+   "description": "Caso de estudio: plataforma para digitalizar trámites municipales con expediente único, 6 roles, auditoría trazable y más de 270 pruebas automatizadas.",
+   "url": "https://codeugel.dev/casos/alcaldia-digital/",
+   "author": {
+    "@id": "https://codeugel.dev/#eugel"
+   },
+   "inLanguage": "es",
+   "image": "https://codeugel.dev/assets/img/poster-alcaldia_digital.jpg"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <main class="container article">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Eugel Brito</a> <span aria-hidden="true">/</span> <span aria-current="page">Alcaldía Digital</span></nav>
+    <article class="panel">
+      <p class="section-kicker">Caso de estudio propio · Gestión de trámites municipales</p>
+      <h1>Alcaldía Digital — Gestión integral de trámites municipales</h1>
+      <p class="article-lead">Plataforma para digitalizar el flujo <strong>ciudadano → recepción → sindicatura → alcaldía</strong> en un expediente único. Cada trámite conserva su estado, responsable e historial, con permisos por rol y transferencia entre instancias.</p>
+      <ul class="article-facts"><li><strong>6</strong> <span>roles con acceso controlado</span></li><li><strong>270+</strong> <span>pruebas automatizadas</span></li><li><strong>Auditoría</strong> <span>trazabilidad de acciones</span></li></ul>
+      <video controls preload="none" playsinline poster="/assets/img/poster-alcaldia_digital.jpg" aria-label="Video del caso Alcaldía Digital">
+        <source src="/assets/video/alcaldia_digital.mp4" type="video/mp4">
+      </video>
+      <h2>Arquitectura, seguridad y resultados</h2>
+      <ul class="article-list">
+<li><span>Modelé una máquina de estados de trámites validada tanto en cliente como en PostgreSQL, con aprobación por etapa, motivos obligatorios y asignación automática del siguiente responsable.</span></li>
+<li><span>Diseñé una experiencia de ciudadano paso a paso con Radix UI y validación Zod compartida: formularios guiados, línea de tiempo del expediente, estados de carga/error y mensajes claros para reducir errores operativos.</span></li>
+<li><span>Automaticé notificaciones por correo y mantenimiento administrativo mediante workers Node.js; las decisiones quedan registradas y generan alertas sin traslados manuales.</span></li>
+<li><span>Implementé RBAC de 6 roles, RLS <strong>deny-by-default</strong>, MFA TOTP obligatorio para personal, cuarentena antivirus de archivos y auditoría append-only con cadena de hashes SHA-256.</span></li>
+<li><span>Construí más de 270 pruebas unitarias, de interfaz y de base de datos con PGlite, además de pruebas E2E; el pipeline CI/CD verifica tipos, secretos y políticas RLS antes del despliegue.</span></li>
+<li><span>Incorporé exportaciones cifradas a almacenamiento WORM, monitoreo de disponibilidad y despliegue Docker sin puertos públicos mediante Nginx y Cloudflare Tunnel.</span></li>
+      </ul>
+      <h2>Tecnologías utilizadas</h2>
+      <ul class="article-tags">
+<li>React</li>
+<li>TypeScript</li>
+<li>PostgreSQL / Supabase</li>
+<li>Node.js</li>
+<li>Docker</li>
+<li>Cloudflare</li>
+<li>OWASP ASVS</li>
+      </ul>
+    </article>
+    <section class="panel article-cta">
+      <h2>¿Tienes un proceso parecido que resolver?</h2>
+      <p>Cuéntame el objetivo, cómo se hace hoy y qué restricciones tienes. Trabajo desde Nueva Esparta, Venezuela.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-whatsapp" href="https://wa.me/584148013225?text=Hola%20Eugel%2C%20vengo%20de%20codeugel.dev%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        <a class="btn" href="mailto:eugel@codeugel.dev">eugel@codeugel.dev</a>
+      </div>
+      <p class="article-links"><a href="/servicios/">Servicios</a> · <a href="/casos/alcaldia-digital/">Caso Alcaldía Digital</a> · <a href="/casos/elcambista-pro/">Caso ELCAMBISTA PRO</a> · <a href="/">Portafolio completo</a></p>
+    </section>
+  </main>
+</body>
+</html>
