@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR de comprobantes bancarios por WhatsApp | ELCAMBISTA PRO</title>
+  <meta name="description" content="Caso real: automatización con OCR de comprobantes recibidos por WhatsApp para casas de cambio en Venezuela. 7 bancos y de 15–18 s a 4–8 s por comprobante.">
+  <meta name="author" content="Eugel Brito">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090d16">
+  <link rel="canonical" href="https://codeugel.dev/casos/elcambista-pro/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OCR de comprobantes bancarios por WhatsApp | ELCAMBISTA PRO">
+  <meta property="og:description" content="Caso real: automatización con OCR de comprobantes recibidos por WhatsApp para casas de cambio en Venezuela. 7 bancos y de 15–18 s a 4–8 s por comprobante.">
+  <meta property="og:url" content="https://codeugel.dev/casos/elcambista-pro/">
+  <meta property="og:site_name" content="codeugel.dev">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:image" content="https://codeugel.dev/assets/img/poster-ocr_bot_automa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/img/codeugel-mark-224.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261223">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://codeugel.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ELCAMBISTA PRO",
+     "item": "https://codeugel.dev/casos/elcambista-pro/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://codeugel.dev/#eugel",
+   "name": "Eugel Brito",
+   "url": "https://codeugel.dev/"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "ELCAMBISTA PRO — Sistema automatizado para casas de cambio",
+   "description": "Caso real: automatización con OCR de comprobantes recibidos por WhatsApp para casas de cambio en Venezuela. 7 bancos y de 15–18 s a 4–8 s por comprobante.",
+   "url": "https://codeugel.dev/casos/elcambista-pro/",
+   "author": {
+    "@id": "https://codeugel.dev/#eugel"
+   },
+   "inLanguage": "es",
+   "image": "https://codeugel.dev/assets/img/poster-ocr_bot_automa.jpg"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <main class="container article">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Eugel Brito</a> <span aria-hidden="true">/</span> <span aria-current="page">ELCAMBISTA PRO</span></nav>
+    <article class="panel">
+      <p class="section-kicker">Proyecto propio · En producción · Uso diario real</p>
+      <h1>ELCAMBISTA PRO — Sistema automatizado para casas de cambio</h1>
+      <p class="article-lead">Sistema propio en producción que automatiza la recepción y lectura de comprobantes bancarios por WhatsApp para casas de cambio, y entrega la información procesada en tableros y reportes por turno.</p>
+      <ul class="article-facts"><li><strong>15–18 → 4–8 s</strong> <span>procesamiento OCR por comprobante</span></li><li><strong>7</strong> <span>bancos venezolanos integrados</span></li><li><strong>~529</strong> <span>pruebas automatizadas</span></li></ul>
+      <video controls preload="none" playsinline poster="/assets/img/poster-ocr_bot_automa.jpg" aria-label="Video del caso ELCAMBISTA PRO">
+        <source src="/assets/video/ocr_bot_automa.mp4" type="video/mp4">
+      </video>
+      <h2>Cómo funciona por dentro</h2>
+      <ul class="article-list">
+<li><span>Arquitectura desacoplada de 3 etapas (bot → cola en SQLite → worker OCR) con claims atómicos, watchdog, heartbeat y recuperación automática de fallos.</span></li>
+<li><span>Motor de extracción con patrón Strategy (clase abstracta + 7 integraciones), reduciendo el pipeline OCR de <strong>15–18 s a 4–8 s</strong> por comprobante mediante caché y early-exit.</span></li>
+<li><span>Modelado financiero de 6+ tipos de operación, traspasos con registro doble enlazado y auditoría, saldos por cuenta y reportes por turno sin duplicar transacciones.</span></li>
+<li><span>Seguridad con hash SHA-256+salt, códigos TOTP dinámicos de un solo uso, bloqueo anti fuerza bruta e integración con Cloudflare Access (MFA).</span></li>
+<li><span>~529 pruebas automatizadas en Python y Node.js; despliegue en VPS con systemd, nginx y Docker alternativo, con auto-actualización de clientes vía Git.</span></li>
+      </ul>
+      <h2>Tecnologías utilizadas</h2>
+      <ul class="article-tags">
+<li>Python</li>
+<li>Node.js</li>
+<li>FastAPI</li>
+<li>SQLite</li>
+<li>OCR / IA</li>
+<li>Docker</li>
+<li>VPS</li>
+      </ul>
+    </article>
+    <section class="panel article-cta">
+      <h2>¿Tienes un proceso parecido que resolver?</h2>
+      <p>Cuéntame el objetivo, cómo se hace hoy y qué restricciones tienes. Trabajo desde Nueva Esparta, Venezuela.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-whatsapp" href="https://wa.me/584148013225?text=Hola%20Eugel%2C%20vengo%20de%20codeugel.dev%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        <a class="btn" href="mailto:eugel@codeugel.dev">eugel@codeugel.dev</a>
+      </div>
+      <p class="article-links"><a href="/servicios/">Servicios</a> · <a href="/casos/alcaldia-digital/">Caso Alcaldía Digital</a> · <a href="/casos/elcambista-pro/">Caso ELCAMBISTA PRO</a> · <a href="/">Portafolio completo</a></p>
+    </section>
+  </main>
+</body>
+</html>

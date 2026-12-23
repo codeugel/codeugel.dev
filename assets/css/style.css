@@ -1537,3 +1537,20 @@ html { scroll-padding-top: 6rem; }
 @media print {
   .case-video-trigger, .case-video-dialog, .case-video-inline { display: none !important; }
 }
+
+/* ---------- Páginas de casos y servicios ---------- */
+.article { max-width: 52rem; }
+.article h1 { color: var(--text-strong); font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
+.article h2 { color: var(--text-strong); font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+.article p, .article li { line-height: 1.7; }
+.article a:not(.btn), .case-page-link a { color: var(--indigo); }
+.article video { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: var(--radius-sm); }
+.breadcrumbs { font-size: 0.85rem; color: var(--muted); }
+.article-lead { font-size: 1.05rem; }
+.article-list { padding-left: 1.25rem; }
+.article-list li { margin-bottom: 0.6rem; }
+.article-facts, .article-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; list-style: none; }
+.article-facts li, .article-tags li { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.4rem 0.8rem; }
+.article-facts strong { color: var(--cyan); }
+.article-links { font-size: 0.85rem; }
+.case-page-link { font-size: 0.875rem; }

@@ -7,6 +7,8 @@ Publicado como sitio estático (Cloudflare Pages / Netlify / GitHub Pages).
 
 ```
 index.html                     Página principal (semántica, SEO, JSON-LD)
+servicios/  casos/             Páginas indexables de servicios y casos de estudio
+_redirects                     Redirecciones 301
 404.html                       Página de error con la misma identidad visual
 assets/css/style.css           Estilos propios (sin Tailwind CDN ni frameworks)
 assets/img/codeugel-mark.png   Isotipo transparente para navegación y favicon
@@ -74,7 +76,7 @@ python3 -m http.server 8000 --bind 0.0.0.0
 # abrir http://localhost:8000
 
 python3 tools/audit.py            # auditoría de seguridad
-npx html-validate@9 index.html 404.html
+npx html-validate@9 index.html 404.html servicios/index.html casos/*/index.html
 ```
 
 ## Pendiente sugerido
@@ -92,3 +94,5 @@ Sube el repo a Cloudflare Pages (framework: *None*, directorio de salida: `/`).
 El archivo `_headers` se aplica automáticamente. Si usas otro host,
 replica las cabeceras en su configuración (Netlify: `netlify.toml`,
 nginx: `add_header`, etc.).
+
+Al modificar CSS o JS, actualiza el parámetro `?v=` en los HTML. Las páginas de `casos/` repiten texto de `index.html`: si cambias uno, cambia el otro.
