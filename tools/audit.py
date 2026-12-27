@@ -20,6 +20,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML_FILES = ["index.html", "404.html", "servicios/index.html", "casos/alcaldia-digital/index.html", "casos/elcambista-pro/index.html"]
 
+# Directorios que no forman parte del sitio publicado (dependencias, salida de Wrangler, VCS).
+IGNORED_DIRS = {".git", "node_modules", ".wrangler", "dist", "build", ".venv", "coverage"}
+
 errors: list[str] = []
 warnings: list[str] = []
 
@@ -136,7 +139,9 @@ def audit_security_txt() -> None:
 def audit_no_secrets() -> None:
     sensitive = re.compile(r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][^'\"]{8,}")
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts or path.suffix not in {".html", ".js", ".css", ".txt", ".md", ".yml"}:
+        if not path.is_file() or IGNORED_DIRS.intersection(path.relative_to(ROOT).parts):
+            continue
+        if path.suffix not in {".html", ".js", ".css", ".txt", ".md", ".yml"}:
             continue
         if sensitive.search(path.read_text(encoding="utf-8", errors="ignore")):
             fail(f"{path.relative_to(ROOT)}: posible secreto en texto plano")

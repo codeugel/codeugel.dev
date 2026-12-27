@@ -1,0 +1,20 @@
+# Archivos que NO se publican como assets del sitio.
+# Formato idéntico a .gitignore y se resuelve respecto a assets.directory (raíz del repo).
+# Docs: https://developers.cloudflare.com/workers/static-assets/binding/#ignoring-assets
+
+# Metadatos y configuración del repo
+.git
+.gitignore
+.github
+.wrangler
+.assetsignore
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+wrangler.toml
+
+# Documentación y automatización interna (no forma parte del sitio público)
+README.md
+SECURITY.md
+tools
