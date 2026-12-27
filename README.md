@@ -1,7 +1,8 @@
 # codeugel.dev — Portafolio profesional de Eugel Brito
 
 Sitio estático de consultoría tecnológica y portafolio/CV, orientado a explicar servicios, resultados verificables y forma de trabajo a potenciales clientes. Sin build ni dependencias de runtime.
-Publicado como sitio estático (Cloudflare Pages / Netlify / GitHub Pages).
+Publicado como sitio estático en Cloudflare Workers (static assets); compatible con
+Cloudflare Pages, Netlify o GitHub Pages sin cambios.
 
 ## Estructura
 
@@ -16,13 +17,16 @@ assets/img/codeugel-logo.png   Logo transparente completo (fuente de marca)
 assets/img/og-codeugel.jpg     Tarjeta Open Graph/Twitter 1200×630 para enlaces compartidos
 assets/img/tech-logos/*.svg    Recursos SVG locales disponibles (no se cargan en la portada)
 assets/js/app.js               Carrusel de resultados/competencias, filtros, paleta y utilidades (defer)
-_headers                       Cabeceras de seguridad (Cloudflare Pages)
+_headers                       Cabeceras de seguridad (Workers / Pages)
 robots.txt / sitemap.xml       Indexación
 .well-known/security.txt       Canal de reporte de vulnerabilidades
 SECURITY.md                    Política de divulgación responsable
 tools/audit.py                 Auditoría estática (CSP, rel, CDN, secretos)
 tools/quality.workflow.yml     Plantilla de CI: html-validate + auditoría
 eugelcv.html                   Redirección legacy → index.html
+wrangler.jsonc                 Config del Worker de Cloudflare (static assets + previews)
+.assetsignore                  Archivos del repo que no se publican como assets
+package.json                   Solo devDependency `wrangler` (el sitio no tiene build)
 ```
 
 ## Seguridad (diseño)
@@ -72,8 +76,14 @@ eugelcv.html                   Redirección legacy → index.html
 ## Desarrollo local
 
 ```bash
+# Opción 1: servidor estático simple (no aplica _headers ni _redirects)
 python3 -m http.server 8000 --bind 0.0.0.0
 # abrir http://localhost:8000
+
+# Opción 2: emula Cloudflare de verdad (assets, _headers, _redirects, 404.html)
+npm install
+npm run dev                       # = npx wrangler dev → http://localhost:8788
+npm run dry-run                   # valida wrangler.jsonc sin desplegar
 
 python3 tools/audit.py            # auditoría de seguridad
 npx html-validate@9 index.html 404.html servicios/index.html casos/*/index.html
@@ -90,9 +100,32 @@ npx html-validate@9 index.html 404.html servicios/index.html casos/*/index.html
 
 ## Despliegue
 
-Sube el repo a Cloudflare Pages (framework: *None*, directorio de salida: `/`).
-El archivo `_headers` se aplica automáticamente. Si usas otro host,
-replica las cabeceras en su configuración (Netlify: `netlify.toml`,
-nginx: `add_header`, etc.).
+El sitio se publica como **Worker de Cloudflare con Static Assets** (sin Worker
+script: Cloudflare sirve los archivos y aplica `_headers` / `_redirects`).
+
+- `wrangler.jsonc` define el Worker: `name`, `compatibility_date`,
+  `assets.directory: "./"` (la raíz del repo, no hay build),
+  `not_found_handling: "404-page"` y el bloque `previews` (obligatorio para
+  `npx wrangler preview`, la vista previa beta de Workers).
+- `.assetsignore` decide qué archivos del repo **no** se publican
+  (`README.md`, `SECURITY.md`, `tools/`, `package.json`, `wrangler.jsonc`…).
+  `.well-known/` sí se publica: no lo agregues a ese archivo.
+- Comandos (también disponibles como `npm run deploy` / `npm run preview`):
+
+```bash
+npx wrangler deploy               # producción
+npx wrangler preview              # vista previa por rama (beta, requiere el bloque previews)
+npx wrangler versions upload      # versión sin enviar tráfico (alternativa en CI)
+```
+
+En Cloudflare (Workers Builds) el comando de despliegue por proyecto es
+`npx wrangler preview` para ramas de PR y `npx wrangler deploy` para la rama de
+producción. El nombre del Worker lo impone el proyecto (`WRANGLER_CI_OVERRIDE_NAME`),
+así que el `name` del archivo solo aplica a despliegues manuales.
+
+Si en su lugar usas **Cloudflare Pages**, el comando correcto es
+`npx wrangler pages deploy .` (framework *None*, directorio de salida `/`); no uses
+`wrangler preview`, que es para Workers. Si usas otro host, replica las cabeceras
+en su configuración (Netlify: `netlify.toml`, nginx: `add_header`, etc.).
 
 Al modificar CSS o JS, actualiza el parámetro `?v=` en los HTML. Las páginas de `casos/` repiten texto de `index.html`: si cambias uno, cambia el otro.

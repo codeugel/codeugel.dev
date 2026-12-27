@@ -1,0 +1,19 @@
+{
+  "name": "codeugel.dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio profesional de Eugel Brito: sitio estático sin build, publicado en Cloudflare Workers (static assets).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler preview",
+    "dry-run": "wrangler deploy --dry-run --outdir=.wrangler/dry-run",
+    "audit": "python3 tools/audit.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

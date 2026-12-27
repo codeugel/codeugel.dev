@@ -7,3 +7,6 @@ Thumbs.db
 node_modules/
 dist/
 build/
+
+# Wrangler (salida local de `wrangler dev` / `wrangler deploy --dry-run`)
+.wrangler/

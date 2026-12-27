@@ -1,0 +1,24 @@
+// Configuración de Cloudflare Workers para codeugel.dev.
+// El sitio es 100% estático: no hay Worker script, solo "static assets".
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "codeugel-dev",
+
+  // Fija el comportamiento del runtime (assets, redirects, headers).
+  // Al subir de versión de Wrangler conviene actualizar esta fecha.
+  "compatibility_date": "2026-12-27",
+
+  "assets": {
+    // El sitio se publica desde la raíz del repo (no hay build).
+    "directory": "./",
+    // /servicios/ se sirve desde servicios/index.html, /casos/x/ desde casos/x/index.html.
+    "html_handling": "auto-trailing-slash",
+    // Usa 404.html para rutas inexistentes.
+    "not_found_handling": "404-page"
+  },
+
+  // Worker Previews (`npx wrangler preview`, beta abierta) exige este bloque.
+  // El sitio no tiene bindings ni variables, así que puede quedar vacío.
+  "previews": {}
+}
